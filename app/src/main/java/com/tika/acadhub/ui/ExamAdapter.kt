@@ -25,14 +25,14 @@ class ExamAdapter(private val items: List<Exam>) :
         with(holder.binding) {
             name.text = exam.courseName
             index.text = "第${position + 1}场"
-            time.text = "🕘 ${exam.time}"
-            location.text = "📍 ${exam.location}"
+            time.text = exam.time
+            location.text = exam.location
             location.visibility = if (exam.location.isEmpty()) View.GONE else View.VISIBLE
             if (exam.seat.isEmpty()) {
                 seat.visibility = View.GONE
             } else {
                 seat.visibility = View.VISIBLE
-                seat.text = "座位 ${exam.seat}"
+                seat.text = exam.seat
             }
         }
     }

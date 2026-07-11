@@ -48,24 +48,36 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:drawableStart="@drawable/ic_time"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            app:drawableTint="?attr/colorOnSurfaceVariant" />
 
         <TextView
             android:id="@+id/location"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:drawableStart="@drawable/ic_location"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            app:drawableTint="?attr/colorOnSurfaceVariant" />
 
         <TextView
             android:id="@+id/seat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:drawableStart="@drawable/ic_seat"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="13sp"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:drawableTint="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
