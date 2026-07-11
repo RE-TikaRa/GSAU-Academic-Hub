@@ -28,9 +28,13 @@ class LoginActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         session = Session.get(this)
+
+        binding.root.applyTopInset()
+        binding.root.applyBottomInset()
 
         val cm = CookieManager.getInstance()
         cm.setAcceptCookie(true)

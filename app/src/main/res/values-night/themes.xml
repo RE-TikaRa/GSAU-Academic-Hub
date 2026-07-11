@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 深色下 statusBar 为浅绿底，系统图标改深色 -->
+    <!-- 深色下 toolbar 为浅绿底，系统栏图标改深色 -->
     <style name="Theme.AcadHub" parent="Base.Theme.AcadHub">
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>

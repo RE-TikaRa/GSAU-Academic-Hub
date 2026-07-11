@@ -24,8 +24,12 @@ class GradesActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityGradesBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.toolbar.applyTopInset()
+        binding.list.applyBottomInset()
 
         binding.toolbar.setNavigationOnClickListener { finish() }
         binding.toolbar.inflateMenu(R.menu.refresh)

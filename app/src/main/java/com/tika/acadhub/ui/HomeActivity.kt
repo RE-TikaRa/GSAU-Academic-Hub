@@ -28,9 +28,14 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         session = Session.get(this)
+
+        binding.toolbar.applyTopInset()
+        binding.dashboard.applyBottomInset()
+        binding.loginPrompt.applyBottomInset()
 
         binding.toolbar.inflateMenu(R.menu.home)
         binding.toolbar.setOnMenuItemClickListener {
