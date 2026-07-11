@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+app/build/
+**/build/
+
+# 本地 SDK 路径，因机器而异
+local.properties
+
+# 构建产物
+*.apk
+*.aar
+*.ap_
+*.dex
+
+# OMC 运行状态
+.omc/
+**/.omc/
+
+# 真实教务数据：成绩/课表/考试 HTML 含个人隐私，不入库
+# （同时是 parser 单测 fixture，克隆后需自行抓包补齐）
+tool/capture/*.html
+tool/capture/traffic_*.jsonl
+tool/capture/*.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+captures/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

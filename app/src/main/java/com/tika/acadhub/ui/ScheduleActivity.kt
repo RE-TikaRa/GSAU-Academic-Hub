@@ -1,0 +1,164 @@
+package com.tika.acadhub.ui
+
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.datepicker.MaterialDatePicker
+import com.tika.acadhub.R
+import com.tika.acadhub.core.AppSettings
+import com.tika.acadhub.databinding.ActivityScheduleBinding
+import com.tika.acadhub.databinding.SheetCourseBinding
+import com.tika.acadhub.jwxt.Course
+import com.tika.acadhub.jwxt.JwxtRepository
+import kotlinx.coroutines.launch
+
+/**
+ * 课表页：周视图网格 + 周次切换 + 开学日设置。
+ * 教务课表接口不含"今天第几周"，开学日由用户手动设，存本地据此定位当前周。
+ */
+class ScheduleActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityScheduleBinding
+    private val repo: JwxtRepository by lazy { repositoryOf(this) }
+    private val settings: AppSettings by lazy { AppSettings.get(this) }
+
+    private var courses: List<Course> = emptyList()
+    private var week = 1
+    private var maxWeek = 20
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityScheduleBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.toolbar.setNavigationOnClickListener { finish() }
+        binding.toolbar.inflateMenu(R.menu.schedule)
+        binding.toolbar.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.action_term_start -> { pickTermStart(); true }
+                R.id.action_refresh -> { load(); true }
+                else -> false
+            }
+        }
+        binding.grid.onCourseClick = { showDetail(it) }
+        binding.weekBar.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+
+        settings.currentWeek()?.let { week = it.coerceIn(1, maxWeek) }
+        updateTitle()
+        load()
+    }
+
+    private fun load() {
+        showLoading()
+        lifecycleScope.launch {
+            when (val r = repo.schedule()) {
+                is JwxtRepository.Result.Ok -> onLoaded(r.data)
+                is JwxtRepository.Result.LoggedOut -> showMessage(getString(R.string.state_logged_out))
+                is JwxtRepository.Result.Error -> showMessage(getString(R.string.state_error, r.message))
+            }
+        }
+    }
+
+    private fun onLoaded(list: List<Course>) {
+        courses = list
+        maxWeek = list.flatMap { it.weeks }.maxOrNull()?.takeIf { it >= 1 } ?: 20
+        week = week.coerceIn(1, maxWeek)
+        binding.loading.visibility = View.GONE
+        binding.message.visibility = View.GONE
+        binding.gridScroll.visibility = View.VISIBLE
+        binding.weekBar.visibility = View.VISIBLE
+        binding.weekBar.adapter = WeekBarAdapter(maxWeek, week) { selectWeek(it) }
+        binding.weekBar.scrollToPosition((week - 1).coerceAtLeast(0))
+        renderWeek()
+        updateTitle()
+    }
+
+    private fun selectWeek(w: Int) {
+        if (w == week) return
+        week = w
+        (binding.weekBar.adapter as? WeekBarAdapter)?.select(w)
+        renderWeek()
+        updateTitle()
+    }
+
+    private fun renderWeek() {
+        binding.grid.submit(courses.filter { it.inWeek(week) })
+    }
+
+    private fun updateTitle() {
+        binding.toolbar.title = getString(R.string.schedule_week_format, week)
+    }
+
+    private fun pickTermStart() {
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.schedule_pick_hint)
+            .setSelection(settings.termStart() ?: MaterialDatePicker.todayInUtcMilliseconds())
+            .build()
+        picker.addOnPositiveButtonClickListener { millis ->
+            settings.setTermStart(millis)
+            settings.currentWeek()?.let { selectWeek(it.coerceIn(1, maxWeek)) }
+        }
+        picker.show(supportFragmentManager, "term_start")
+    }
+
+    private fun showDetail(c: Course) {
+        val sheet = BottomSheetDialog(this)
+        val view = SheetCourseBinding.inflate(layoutInflater)
+        view.name.text = c.name
+        bindRow(view.teacher, c.teacher.isNotEmpty(), R.string.schedule_detail_teacher, c.teacher)
+        bindRow(view.room, c.room.isNotEmpty(), R.string.schedule_detail_room, c.room)
+        view.section.text = getString(R.string.schedule_detail_section, c.startSection, c.endSection)
+        view.weeks.text = getString(R.string.schedule_detail_weeks, weeksLabel(c.weeks))
+        sheet.setContentView(view.root)
+        sheet.show()
+    }
+
+    private fun bindRow(tv: TextView, show: Boolean, resId: Int, value: String) {
+        if (show) {
+            tv.visibility = View.VISIBLE
+            tv.text = getString(resId, value)
+        } else {
+            tv.visibility = View.GONE
+        }
+    }
+
+    private fun showLoading() {
+        binding.loading.visibility = View.VISIBLE
+        binding.gridScroll.visibility = View.GONE
+        binding.weekBar.visibility = View.GONE
+        binding.message.visibility = View.GONE
+    }
+
+    private fun showMessage(text: String) {
+        binding.loading.visibility = View.GONE
+        binding.gridScroll.visibility = View.GONE
+        binding.weekBar.visibility = View.GONE
+        binding.message.visibility = View.VISIBLE
+        binding.message.text = text
+    }
+
+    /** 周次集合压成可读区间：{1,2,3,5,7,9} -> "1-3, 5, 7, 9 周"。 */
+    private fun weeksLabel(weeks: Set<Int>): String {
+        if (weeks.isEmpty()) return ""
+        val sorted = weeks.sorted()
+        val parts = mutableListOf<String>()
+        var start = sorted.first()
+        var prev = sorted.first()
+        for (i in 1 until sorted.size) {
+            if (sorted[i] == prev + 1) {
+                prev = sorted[i]
+            } else {
+                parts.add(if (start == prev) "$start" else "$start-$prev")
+                start = sorted[i]
+                prev = sorted[i]
+            }
+        }
+        parts.add(if (start == prev) "$start" else "$start-$prev")
+        return "${parts.joinToString(", ")} 周"
+    }
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp"
+    app:cardBackgroundColor="#C8E6C9"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:weightSum="4">
+
+        <LinearLayout
+            style="@style/StatCell"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/gpa"
+                style="@style/StatValue" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/grades_stat_gpa" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/StatCell"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/avg"
+                style="@style/StatValue" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/grades_stat_avg" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/StatCell"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/credit"
+                style="@style/StatValue" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/grades_stat_credit" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/StatCell"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/count"
+                style="@style/StatValue" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/grades_stat_count" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
