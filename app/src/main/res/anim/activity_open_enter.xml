@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新页进入：M3 fade through，淡入 + 轻微上移到位。 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quint">
+    <alpha
+        android:duration="210"
+        android:startOffset="90"
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+    <translate
+        android:duration="300"
+        android:fromYDelta="16dp"
+        android:toYDelta="0" />
+</set>

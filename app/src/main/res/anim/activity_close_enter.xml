@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 返回时下层页重现：淡入。 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quint">
+    <alpha
+        android:duration="210"
+        android:startOffset="90"
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+</set>
