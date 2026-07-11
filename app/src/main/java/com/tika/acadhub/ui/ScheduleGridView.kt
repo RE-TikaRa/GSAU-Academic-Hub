@@ -2,7 +2,6 @@ package com.tika.acadhub.ui
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
@@ -15,7 +14,7 @@ import kotlin.math.max
 
 /**
  * 课表周视图网格：左侧节次栏 + 顶部星期栏 + 课程块。
- * 10 节（5 大节×2）、周一到周日 7 列。课程按起止节次跨行摆放，同名课取同一固定色。
+ * 10 节（5 大节×2）、周一到周日 7 列。课程按起止节次跨行摆放，同名课取同一主题色。
  * 点击课程块回调 [onCourseClick]。
  */
 class ScheduleGridView @JvmOverloads constructor(
@@ -55,13 +54,18 @@ class ScheduleGridView @JvmOverloads constructor(
     }
     private val cellPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val cellTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.WHITE
         textSize = 11f * density
     }
     private val cellRoomPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#E6FFFFFF")
         textSize = 10f * density
     }
+
+    /** 课程块配色：M3 三组 container 角色轮转，底色 + 文字均随主题/动态色。 */
+    private val palette = listOf(
+        MaterialR.attr.colorPrimaryContainer to MaterialR.attr.colorOnPrimaryContainer,
+        MaterialR.attr.colorSecondaryContainer to MaterialR.attr.colorOnSecondaryContainer,
+        MaterialR.attr.colorTertiaryContainer to MaterialR.attr.colorOnTertiaryContainer,
+    ).map { (bg, on) -> themeColor(bg) to themeColor(on) }
 
     fun submit(list: List<Course>) {
         courses = list
@@ -104,7 +108,10 @@ class ScheduleGridView @JvmOverloads constructor(
             val span = max(1, c.endSection - c.startSection + 1)
             val bottom = headerH + rowH * (c.startSection - 1 + span) - 1f * density
             val rect = RectF(left, top, right, bottom)
-            cellPaint.color = colorOf(c.name)
+            val (bg, onBg) = colorOf(c.name)
+            cellPaint.color = bg
+            cellTextPaint.color = onBg
+            cellRoomPaint.color = MaterialColors.compositeARGBWithAlpha(onBg, 178)
             canvas.drawRoundRect(rect, 6f * density, 6f * density, cellPaint)
             drawCourseText(canvas, c, rect)
             hitRects.add(rect to c)
@@ -165,21 +172,15 @@ class ScheduleGridView @JvmOverloads constructor(
         return true
     }
 
-    /** 同名课固定同色：按课名哈希从调色板取色。 */
-    private fun colorOf(name: String): Int {
+    /** 同名课固定同色：按课名哈希从 container 色板取底色 + 文字色。 */
+    private fun colorOf(name: String): Pair<Int, Int> {
         var hash = 0
         for (r in name) hash = (hash * 31 + r.code) and 0x7fffffff
-        return PALETTE[hash % PALETTE.size]
+        return palette[hash % palette.size]
     }
 
     companion object {
         private const val SECTIONS = 10
         private val WEEKDAYS = arrayOf("一", "二", "三", "四", "五", "六", "日")
-        private val PALETTE = intArrayOf(
-            0xFF5C6BC0.toInt(), 0xFF26A69A.toInt(), 0xFFEF5350.toInt(),
-            0xFF66BB6A.toInt(), 0xFFFFA726.toInt(), 0xFF42A5F5.toInt(),
-            0xFFAB47BC.toInt(), 0xFF78909C.toInt(), 0xFFEC407A.toInt(),
-            0xFF9CCC65.toInt(),
-        )
     }
 }
