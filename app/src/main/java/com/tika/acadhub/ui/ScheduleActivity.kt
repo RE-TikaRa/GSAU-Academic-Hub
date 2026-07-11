@@ -58,18 +58,23 @@ class ScheduleActivity : AppCompatActivity() {
         lifecycleScope.launch {
             when (val r = repo.schedule()) {
                 is JwxtRepository.Result.Ok -> onLoaded(r.data)
-                is JwxtRepository.Result.LoggedOut -> showMessage(getString(R.string.state_logged_out))
-                is JwxtRepository.Result.Error -> showMessage(getString(R.string.state_error, r.message))
+                is JwxtRepository.Result.LoggedOut -> showError(getString(R.string.state_logged_out))
+                is JwxtRepository.Result.Error -> showError(getString(R.string.state_error, r.message))
             }
         }
     }
 
     private fun onLoaded(list: List<Course>) {
         courses = list
+        if (list.isEmpty()) {
+            binding.gridScroll.visibility = View.GONE
+            binding.weekBar.visibility = View.GONE
+            binding.state.showEmpty(R.drawable.ic_schedule, getString(R.string.schedule_empty_all))
+            return
+        }
         maxWeek = list.flatMap { it.weeks }.maxOrNull()?.takeIf { it >= 1 } ?: 20
         week = week.coerceIn(1, maxWeek)
-        binding.loading.visibility = View.GONE
-        binding.message.visibility = View.GONE
+        binding.state.hide()
         binding.gridScroll.visibility = View.VISIBLE
         binding.weekBar.visibility = View.VISIBLE
         binding.weekBar.adapter = WeekBarAdapter(maxWeek, week) { selectWeek(it) }
@@ -128,18 +133,15 @@ class ScheduleActivity : AppCompatActivity() {
     }
 
     private fun showLoading() {
-        binding.loading.visibility = View.VISIBLE
         binding.gridScroll.visibility = View.GONE
         binding.weekBar.visibility = View.GONE
-        binding.message.visibility = View.GONE
+        binding.state.showLoading()
     }
 
-    private fun showMessage(text: String) {
-        binding.loading.visibility = View.GONE
+    private fun showError(text: String) {
         binding.gridScroll.visibility = View.GONE
         binding.weekBar.visibility = View.GONE
-        binding.message.visibility = View.VISIBLE
-        binding.message.text = text
+        binding.state.showError(text) { load() }
     }
 
     /** 周次集合压成可读区间：{1,2,3,5,7,9} -> "1-3, 5, 7, 9 周"。 */

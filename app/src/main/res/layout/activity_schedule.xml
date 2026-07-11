@@ -31,21 +31,10 @@
                 android:layout_height="wrap_content" />
         </ScrollView>
 
-        <ProgressBar
-            android:id="@+id/loading"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center" />
-
-        <TextView
-            android:id="@+id/message"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginHorizontal="32dp"
-            android:gravity="center"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:visibility="gone" />
+        <com.tika.acadhub.ui.StateView
+            android:id="@+id/state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
     </FrameLayout>
 
     <androidx.recyclerview.widget.RecyclerView
