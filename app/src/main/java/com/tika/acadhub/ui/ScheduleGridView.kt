@@ -8,6 +8,8 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import com.google.android.material.R as MaterialR
+import com.google.android.material.color.MaterialColors
 import com.tika.acadhub.jwxt.Course
 import kotlin.math.max
 
@@ -31,20 +33,22 @@ class ScheduleGridView @JvmOverloads constructor(
     private val headerH = 34f * density
     private val rowH = 58f * density
 
+    private fun themeColor(attr: Int) = MaterialColors.getColor(this, attr)
+
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#EEEEEE")
+        color = themeColor(MaterialR.attr.colorOutlineVariant)
         strokeWidth = 1f * density
     }
     private val headerBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FAFAFA")
+        color = themeColor(MaterialR.attr.colorSurfaceVariant)
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#9E9E9E")
+        color = themeColor(MaterialR.attr.colorOnSurfaceVariant)
         textAlign = Paint.Align.CENTER
         textSize = 11f * density
     }
     private val headerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#424242")
+        color = themeColor(MaterialR.attr.colorOnSurface)
         textAlign = Paint.Align.CENTER
         textSize = 13f * density
         isFakeBoldText = true

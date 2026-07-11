@@ -12,7 +12,7 @@
         android:background="?attr/colorPrimary"
         app:navigationIcon="@drawable/ic_back"
         app:title="@string/feature_schedule"
-        app:titleTextColor="@color/on_primary" />
+        app:titleTextColor="?attr/colorOnPrimary" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -44,7 +44,7 @@
             android:layout_gravity="center"
             android:layout_marginHorizontal="32dp"
             android:gravity="center"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
     </FrameLayout>
 
@@ -52,7 +52,7 @@
         android:id="@+id/weekBar"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:background="@color/surface"
+        android:background="?attr/colorSurface"
         android:clipToPadding="false"
         android:paddingHorizontal="6dp"
         android:visibility="gone" />

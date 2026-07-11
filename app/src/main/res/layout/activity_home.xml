@@ -11,7 +11,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
         app:title="@string/app_name"
-        app:titleTextColor="@color/on_primary" />
+        app:titleTextColor="?attr/colorOnPrimary" />
 
     <!-- 未登录：登录提示 -->
     <LinearLayout
@@ -26,7 +26,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:src="@drawable/ic_school"
-            app:tint="@color/primary"
+            app:tint="?attr/colorPrimary"
             android:contentDescription="@string/app_name" />
 
         <TextView
@@ -71,7 +71,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/ic_grades"
-                    app:tint="@color/primary"
+                    app:tint="?attr/colorPrimary"
                     android:contentDescription="@string/feature_grades" />
 
                 <TextView
@@ -101,7 +101,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/ic_schedule"
-                    app:tint="@color/primary"
+                    app:tint="?attr/colorPrimary"
                     android:contentDescription="@string/feature_schedule" />
 
                 <TextView
@@ -131,7 +131,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/ic_exams"
-                    app:tint="@color/primary"
+                    app:tint="?attr/colorPrimary"
                     android:contentDescription="@string/feature_exams" />
 
                 <TextView

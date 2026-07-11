@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- M3 深色，与 values/colors.xml 的绿色种子对应 -->
+    <color name="md_primary">#98D989</color>
+    <color name="md_on_primary">#003908</color>
+    <color name="md_primary_container">#125312</color>
+    <color name="md_on_primary_container">#B4F1A8</color>
+
+    <color name="md_secondary">#B9CCB3</color>
+    <color name="md_on_secondary">#253423</color>
+    <color name="md_secondary_container">#3B4B38</color>
+    <color name="md_on_secondary_container">#D5E8CF</color>
+
+    <color name="md_tertiary">#A0CFD4</color>
+    <color name="md_on_tertiary">#00363B</color>
+    <color name="md_tertiary_container">#1E4D52</color>
+    <color name="md_on_tertiary_container">#BCEBF1</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+
+    <color name="md_background">#1A1C18</color>
+    <color name="md_on_background">#E2E3DC</color>
+    <color name="md_surface">#1A1C18</color>
+    <color name="md_on_surface">#E2E3DC</color>
+    <color name="md_surface_variant">#424940</color>
+    <color name="md_on_surface_variant">#C2C9BD</color>
+    <color name="md_surface_container">#26281F</color>
+    <color name="md_outline">#8C9388</color>
+    <color name="md_outline_variant">#424940</color>
+
+    <color name="score_pass">#98D989</color>
+    <color name="score_fail">#FFB4AB</color>
+</resources>
