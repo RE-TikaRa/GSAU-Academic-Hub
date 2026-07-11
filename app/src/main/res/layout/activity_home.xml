@@ -49,17 +49,20 @@
         android:id="@+id/dashboard"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="16dp"
+        android:padding="12dp"
         android:visibility="gone"
         app:columnCount="2">
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardGrades"
+            style="@style/Widget.Material3.CardView.Elevated"
             android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_margin="8dp"
-            app:layout_columnWeight="1"
-            app:cardCornerRadius="12dp">
+            android:layout_height="150dp"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="20dp"
+            app:layout_columnWeight="1">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -67,29 +70,41 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_grades"
-                    app:tint="?attr/colorPrimary"
-                    android:contentDescription="@string/feature_grades" />
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_icon_circle">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_grades"
+                        app:tint="?attr/colorOnPrimaryContainer"
+                        android:contentDescription="@string/feature_grades" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/feature_grades"
-                    android:textSize="16sp" />
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSchedule"
+            style="@style/Widget.Material3.CardView.Elevated"
             android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_margin="8dp"
-            app:layout_columnWeight="1"
-            app:cardCornerRadius="12dp">
+            android:layout_height="150dp"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="20dp"
+            app:layout_columnWeight="1">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -97,29 +112,41 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_schedule"
-                    app:tint="?attr/colorPrimary"
-                    android:contentDescription="@string/feature_schedule" />
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_icon_circle">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_schedule"
+                        app:tint="?attr/colorOnPrimaryContainer"
+                        android:contentDescription="@string/feature_schedule" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/feature_schedule"
-                    android:textSize="16sp" />
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardExams"
+            style="@style/Widget.Material3.CardView.Elevated"
             android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_margin="8dp"
-            app:layout_columnWeight="1"
-            app:cardCornerRadius="12dp">
+            android:layout_height="150dp"
+            android:layout_margin="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="20dp"
+            app:layout_columnWeight="1">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -127,19 +154,28 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_exams"
-                    app:tint="?attr/colorPrimary"
-                    android:contentDescription="@string/feature_exams" />
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_icon_circle">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_exams"
+                        app:tint="?attr/colorOnPrimaryContainer"
+                        android:contentDescription="@string/feature_exams" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/feature_exams"
-                    android:textSize="16sp" />
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </androidx.gridlayout.widget.GridLayout>
