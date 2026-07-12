@@ -3,6 +3,7 @@ package com.tika.acadhub.core
 import android.content.Context
 import com.tika.acadhub.jwxt.Exam
 import com.tika.acadhub.jwxt.Grade
+import com.tika.acadhub.jwxt.Ranking
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -18,14 +19,19 @@ class JwxtCache private constructor(ctx: Context) {
 
     fun saveExams(list: List<Exam>) = save(KEY_EXAMS, list.map { it.toJson() })
 
+    fun saveRanking(list: List<Ranking>) = save(KEY_RANKING, list.map { it.toJson() })
+
     /** 读成绩缓存。无缓存返回 null。 */
     fun loadGrades(): Cached<Grade>? = load(KEY_GRADES) { Grade.fromJson(it) }
 
     /** 读考试缓存。无缓存返回 null。 */
     fun loadExams(): Cached<Exam>? = load(KEY_EXAMS) { Exam.fromJson(it) }
 
+    /** 读排名缓存。无缓存返回 null。 */
+    fun loadRanking(): Cached<Ranking>? = load(KEY_RANKING) { Ranking.fromJson(it) }
+
     fun clear() {
-        prefs.edit().remove(KEY_GRADES).remove(KEY_EXAMS).apply()
+        prefs.edit().remove(KEY_GRADES).remove(KEY_EXAMS).remove(KEY_RANKING).apply()
     }
 
     private fun save(key: String, items: List<JSONObject>) {
@@ -50,6 +56,7 @@ class JwxtCache private constructor(ctx: Context) {
         private const val PREFS = "jwxt_cache"
         private const val KEY_GRADES = "cache_grades"
         private const val KEY_EXAMS = "cache_exams"
+        private const val KEY_RANKING = "cache_ranking"
 
         @Volatile
         private var instance: JwxtCache? = null

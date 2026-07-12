@@ -100,3 +100,42 @@ data class Exam(
         )
     }
 }
+
+/** 一个学期的学业排名。来自学工系统 xgfw，与教务成绩不同源。 */
+data class Ranking(
+    val year: String,          // 学年，如 2024
+    val yearDisplay: String,   // 学年展示，如 2024-2025学年
+    val term: String,          // 学期，1/2
+    val termDisplay: String,   // 学期展示，如 第一学期
+    val gradeLabel: String,    // 成绩年级，如 大一上
+    val majorRank: Int,        // 专业排名
+    val majorTotal: Int,       // 专业总人数
+    val classRank: Int,        // 班级排名
+    val classTotal: Int,       // 班级人数
+) {
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("year", year)
+        put("yearDisplay", yearDisplay)
+        put("term", term)
+        put("termDisplay", termDisplay)
+        put("gradeLabel", gradeLabel)
+        put("majorRank", majorRank)
+        put("majorTotal", majorTotal)
+        put("classRank", classRank)
+        put("classTotal", classTotal)
+    }
+
+    companion object {
+        fun fromJson(j: JSONObject): Ranking = Ranking(
+            year = j.getString("year"),
+            yearDisplay = j.getString("yearDisplay"),
+            term = j.getString("term"),
+            termDisplay = j.getString("termDisplay"),
+            gradeLabel = j.getString("gradeLabel"),
+            majorRank = j.getInt("majorRank"),
+            majorTotal = j.getInt("majorTotal"),
+            classRank = j.getInt("classRank"),
+            classTotal = j.getInt("classTotal"),
+        )
+    }
+}

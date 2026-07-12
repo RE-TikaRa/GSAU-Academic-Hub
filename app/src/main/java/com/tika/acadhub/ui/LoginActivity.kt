@@ -23,6 +23,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private lateinit var session: Session
+    private var jwglCaptured = false
     private var finishing = false
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -49,17 +50,27 @@ class LoginActivity : AppCompatActivity() {
         binding.webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
                 binding.progress.visibility = View.GONE
-                if (reachedMainPage(url)) captureAndFinish()
+                capture(url)
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
                 binding.progress.visibility = View.VISIBLE
-                if (reachedMainPage(url)) captureAndFinish()
+                capture(url)
             }
         }
 
         // 从教务入口发起，触发带 service 的 CAS 重定向链，登录后自动跳回教务过 WAF。
         binding.webView.loadUrl(Session.JWGL_BASE)
+    }
+
+    /** 第一段到教务主页抽 jwgl cookie 后跳 xgfw；第二段落到学工才抽 xgfw cookie 收尾。 */
+    private fun capture(url: String?) {
+        if (finishing) return
+        if (!jwglCaptured) {
+            if (reachedMainPage(url)) captureJwgl()
+        } else {
+            if (reachedXgfw(url)) captureXgfwAndFinish()
+        }
     }
 
     /** 是否已落到教务主页框架。ticket/WAF 中间页会经过 jwgl 但 path 不是 framework。 */
@@ -68,14 +79,32 @@ class LoginActivity : AppCompatActivity() {
         return url.contains("jwgl.gsau.edu.cn") && url.contains("/jsxsd/framework/")
     }
 
-    private fun captureAndFinish() {
-        if (finishing) return
+    /** 是否已落到学工应用页。CAS 票据已在，authserver 只是过站，落到 /xsfw/ 才算到位。 */
+    private fun reachedXgfw(url: String?): Boolean {
+        url ?: return false
+        return url.contains("xgfw.gsau.edu.cn") && url.contains("/xsfw/")
+    }
+
+    /** 抽 jwgl 会话 cookie，成功后转去学工域拿第二套会话（SSO 票据已在，无需重扫）。 */
+    private fun captureJwgl() {
         val cm = CookieManager.getInstance()
         val jwglJar = parseCookie(cm.getCookie("$JWGL/jsxsd/framework/xsMain.jsp"))
         if (jwglJar.isEmpty()) return
-        finishing = true
+        jwglCaptured = true
 
         session.saveCookies("jwgl.gsau.edu.cn", jwglJar)
+        cm.flush()
+        binding.webView.loadUrl(XGFW_URL)
+    }
+
+    /** 抽 xgfw 会话 cookie 收尾。xgfw 与 jwgl 独立子域独立会话，cookie 各存各的。 */
+    private fun captureXgfwAndFinish() {
+        val cm = CookieManager.getInstance()
+        val xgfwJar = parseCookie(cm.getCookie("$XGFW/xsfw/"))
+        if (xgfwJar.isEmpty()) return
+        finishing = true
+
+        session.saveCookies("xgfw.gsau.edu.cn", xgfwJar)
         cm.flush()
         setResult(RESULT_OK)
         finish()
@@ -106,5 +135,7 @@ class LoginActivity : AppCompatActivity() {
 
     companion object {
         private const val JWGL = Session.JWGL_BASE
+        private const val XGFW = Session.XGFW_BASE
+        private const val XGFW_URL = "$XGFW/xsfw/sys/jbxxapp/*default/index.do#/wdxx"
     }
 }

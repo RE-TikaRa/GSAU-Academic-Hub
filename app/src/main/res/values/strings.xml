@@ -13,6 +13,7 @@
     <string name="feature_grades">成绩查询</string>
     <string name="feature_schedule">我的课表</string>
     <string name="feature_exams">考试安排</string>
+    <string name="feature_ranking">学业排名</string>
 
     <string name="action_refresh">刷新</string>
     <string name="action_retry">重试</string>
@@ -33,6 +34,10 @@
     <string name="grades_detail_ratio">占 %1$s</string>
 
     <string name="exams_empty">暂无考试安排</string>
+
+    <string name="ranking_empty">暂无排名数据</string>
+    <string name="ranking_major">专业  %1$d / %2$d</string>
+    <string name="ranking_class">班级  %1$d / %2$d</string>
 
     <string name="schedule_set_term_start">设开学日</string>
     <string name="schedule_pick_hint">选择本学期开学第一周的周一</string>

@@ -27,6 +27,7 @@
         <activity android:name=".ui.GradesActivity" />
         <activity android:name=".ui.ScheduleActivity" />
         <activity android:name=".ui.ExamsActivity" />
+        <activity android:name=".ui.RankingActivity" />
 
     </application>
 </manifest>

@@ -68,6 +68,7 @@ class Session private constructor(ctx: Context) {
         private const val KEY_COOKIES = "cookies"
 
         const val JWGL_BASE = "http://jwgl.gsau.edu.cn"
+        const val XGFW_BASE = "https://xgfw.gsau.edu.cn"
 
         @Volatile
         private var instance: Session? = null

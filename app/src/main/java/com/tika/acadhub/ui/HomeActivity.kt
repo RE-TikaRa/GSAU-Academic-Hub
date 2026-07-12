@@ -33,6 +33,7 @@ class HomeActivity : AppCompatActivity() {
         binding.cardGrades.setOnClickListener { open(GradesActivity::class.java) }
         binding.cardSchedule.setOnClickListener { open(ScheduleActivity::class.java) }
         binding.cardExams.setOnClickListener { open(ExamsActivity::class.java) }
+        binding.cardRanking.setOnClickListener { open(RankingActivity::class.java) }
     }
 
     private fun open(target: Class<*>) {
