@@ -24,6 +24,10 @@ class ScheduleGridView @JvmOverloads constructor(
 
     var onCourseClick: ((Course) -> Unit)? = null
 
+    init {
+        isClickable = true
+    }
+
     private var courses: List<Course> = emptyList()
     private val hitRects = mutableListOf<Pair<RectF, Course>>()
 
