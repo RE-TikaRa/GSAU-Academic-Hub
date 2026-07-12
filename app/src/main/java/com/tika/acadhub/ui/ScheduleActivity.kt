@@ -119,18 +119,18 @@ class ScheduleActivity : AppCompatActivity() {
         val sheet = BottomSheetDialog(this)
         val view = SheetCourseBinding.inflate(layoutInflater)
         view.name.text = c.name
-        bindRow(view.teacher, c.teacher.isNotEmpty(), R.string.schedule_detail_teacher, c.teacher)
-        bindRow(view.room, c.room.isNotEmpty(), R.string.schedule_detail_room, c.room)
+        bindRow(view.teacher, c.teacher)
+        bindRow(view.room, c.room)
         view.section.text = getString(R.string.schedule_detail_section, c.startSection, c.endSection)
-        view.weeks.text = getString(R.string.schedule_detail_weeks, weeksLabel(c.weeks))
+        bindRow(view.weeks, weeksLabel(c.weeks))
         sheet.setContentView(view.root)
         sheet.show()
     }
 
-    private fun bindRow(tv: TextView, show: Boolean, resId: Int, value: String) {
-        if (show) {
+    private fun bindRow(tv: TextView, value: String) {
+        if (value.isNotEmpty()) {
             tv.visibility = View.VISIBLE
-            tv.text = getString(resId, value)
+            tv.text = value
         } else {
             tv.visibility = View.GONE
         }

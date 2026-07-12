@@ -30,10 +30,7 @@
     <string name="schedule_set_term_start">设开学日</string>
     <string name="schedule_pick_hint">选择本学期开学第一周的周一</string>
     <string name="schedule_week_format">课表 · 第%1$d周</string>
-    <string name="schedule_detail_teacher">教师：%1$s</string>
-    <string name="schedule_detail_room">教室：%1$s</string>
-    <string name="schedule_detail_section">节次：第%1$d-%2$d节</string>
-    <string name="schedule_detail_weeks">周次：%1$s</string>
+    <string name="schedule_detail_section">第 %1$d-%2$d 节</string>
     <string name="schedule_empty">本周没有课</string>
     <string name="schedule_empty_all">本学期暂无课表数据</string>
 </resources>
