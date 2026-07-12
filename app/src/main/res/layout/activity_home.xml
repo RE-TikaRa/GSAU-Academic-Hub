@@ -46,12 +46,17 @@
     </LinearLayout>
 
     <!-- 已登录：三功能宫格 -->
-    <androidx.gridlayout.widget.GridLayout
+    <com.tika.acadhub.ui.MaxWidthFrameLayout
         android:id="@+id/dashboard"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:visibility="gone">
+
+    <androidx.gridlayout.widget.GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
         android:padding="12dp"
-        android:visibility="gone"
         app:columnCount="2">
 
         <com.google.android.material.card.MaterialCardView
@@ -180,5 +185,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </androidx.gridlayout.widget.GridLayout>
+    </com.tika.acadhub.ui.MaxWidthFrameLayout>
 
 </LinearLayout>
