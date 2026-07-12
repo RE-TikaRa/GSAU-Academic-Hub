@@ -10,13 +10,15 @@ import org.jsoup.nodes.Element
 object JwxtParser {
 
     /** 成绩列表：table#dataList，列序
-     * 序号 开课学期 课程编号 课程名称 成绩 通选课类别 学分 总学时 绩点 考核方式 课程属性 课程性质 */
+     * 序号 开课学期 课程编号 课程名称 成绩 通选课类别 学分 总学时 绩点 考核方式 课程属性 课程性质
+     * 成绩单元格的 <a href> 里带 xs0101id/jx0404id，供查成绩明细。 */
     fun grades(html: String): List<Grade> {
         val rows = Jsoup.parse(html).select("#dataList tr")
         val out = mutableListOf<Grade>()
         for (tr in rows) {
             val tds = tr.select("td")
             if (tds.size < 12) continue // 跳过表头行（只有 th）
+            val href = tds[4].selectFirst("a")?.attr("href").orEmpty()
             out.add(
                 Grade(
                     term = text(tds[1]),
@@ -27,11 +29,37 @@ object JwxtParser {
                     gradePoint = text(tds[8]).toDoubleOrNull(),
                     examType = text(tds[9]),
                     courseType = text(tds[11]),
+                    jx0404id = param(href, "jx0404id"),
+                    studentId = param(href, "xs0101id"),
                 )
             )
         }
         return out
     }
+
+    /** 成绩明细：table#dataList 数据行为 序号 + N 组(分数,比例) + 总成绩。
+     * 分项组数随课程而变（英语类 4 组无"实验/其他"，其它可到 5 组），
+     * 按 (列数-2)/2 定组数，标签依 [DETAIL_LABELS] 顺序取。占比 0% 的分项不计入。 */
+    fun scoreDetail(html: String): ScoreDetail {
+        val row = Jsoup.parse(html).select("#dataList tr")
+            .map { it.select("td") }
+            .firstOrNull { it.size >= 4 && it.size % 2 == 0 && text(it[0]) == "1" }
+            ?: return ScoreDetail(emptyList(), "")
+        val groups = (row.size - 2) / 2
+        val components = mutableListOf<ScoreComponent>()
+        for (i in 0 until minOf(groups, DETAIL_LABELS.size)) {
+            val score = text(row[1 + i * 2])
+            val ratio = text(row[2 + i * 2])
+            if (ratio.removeSuffix("%").trim().toDoubleOrNull() == 0.0) continue
+            components.add(ScoreComponent(DETAIL_LABELS[i], score, ratio))
+        }
+        return ScoreDetail(components, text(row[row.size - 1]))
+    }
+
+    /** 从 URL 或 javascript:openWindow('...') 里取查询参数值。 */
+    private fun param(url: String, key: String): String =
+        Regex("""$key=([^&'")]+)""").find(url)?.groupValues?.get(1).orEmpty()
+
 
     /** 考试安排：table#dataList，列序
      * 序号 考试场次 课程编号 课程名称 考试时间 考场 座位号 准考证号 操作
@@ -144,4 +172,6 @@ object JwxtParser {
 
     private val RANGE_RE = Regex("""(\d+)-(\d+)""")
     private val SINGLE_RE = Regex("""(\d+)""")
+
+    private val DETAIL_LABELS = listOf("期末", "期中", "平时", "实验", "其他")
 }

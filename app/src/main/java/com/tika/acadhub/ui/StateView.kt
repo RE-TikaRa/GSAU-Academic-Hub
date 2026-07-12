@@ -33,7 +33,18 @@ class StateView @JvmOverloads constructor(
     fun showError(message: String, onRetry: () -> Unit) {
         bindContent(com.tika.acadhub.R.drawable.ic_error_state, message)
         binding.retry.visibility = View.VISIBLE
+        binding.retry.setText(com.tika.acadhub.R.string.action_retry)
+        binding.retry.setIconResource(com.tika.acadhub.R.drawable.ic_refresh)
         binding.retry.setOnClickListener { onRetry() }
+    }
+
+    /** 登录失效态：错误图标 + 「去登录」按钮，点击拉起登录页。 */
+    fun showLoggedOut(message: String, onLogin: () -> Unit) {
+        bindContent(com.tika.acadhub.R.drawable.ic_error_state, message)
+        binding.retry.visibility = View.VISIBLE
+        binding.retry.setText(com.tika.acadhub.R.string.action_login)
+        binding.retry.setIconResource(com.tika.acadhub.R.drawable.ic_school)
+        binding.retry.setOnClickListener { onLogin() }
     }
 
     fun hide() {

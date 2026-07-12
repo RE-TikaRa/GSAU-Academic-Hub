@@ -17,7 +17,10 @@ import com.tika.acadhub.jwxt.groupByTerm
  * 成绩列表：总体统计卡 + 各学期（标题 + 小计 + 课程条）平铺成一条列表。
  * 首行是总体卡，随后每个学期先一行标题，再该学期的成绩条。
  */
-class GradeAdapter(grades: List<Grade>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class GradeAdapter(
+    grades: List<Grade>,
+    private val onGradeClick: (Grade) -> Unit,
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private sealed class Row {
         data class Overall(val stats: GradeStats) : Row()
@@ -88,6 +91,13 @@ class GradeAdapter(grades: List<Grade>) : RecyclerView.Adapter<RecyclerView.View
             val pass = numeric == null || numeric >= 60
             val color = if (pass) R.color.score_pass else R.color.score_fail
             score.setTextColor(ContextCompat.getColor(root.context, color))
+            if (g.hasDetail) {
+                root.isClickable = true
+                root.setOnClickListener { onGradeClick(g) }
+            } else {
+                root.isClickable = false
+                root.setOnClickListener(null)
+            }
         }
     }
 

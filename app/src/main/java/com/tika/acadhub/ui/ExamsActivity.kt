@@ -1,5 +1,6 @@
 package com.tika.acadhub.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -7,6 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.tika.acadhub.R
 import com.tika.acadhub.core.JwxtCache
+import com.tika.acadhub.core.Session
 import com.tika.acadhub.databinding.ActivityExamsBinding
 import com.tika.acadhub.jwxt.Exam
 import com.tika.acadhub.jwxt.JwxtRepository
@@ -21,6 +23,11 @@ class ExamsActivity : AppCompatActivity() {
     private lateinit var binding: ActivityExamsBinding
     private val repo: JwxtRepository by lazy { repositoryOf(this) }
     private val cache: JwxtCache by lazy { JwxtCache.get(this) }
+    private val session: Session by lazy { Session.get(this) }
+
+    private val loginLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { if (it.resultCode == RESULT_OK) load() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +52,7 @@ class ExamsActivity : AppCompatActivity() {
         lifecycleScope.launch {
             when (val r = repo.exams(TERM)) {
                 is JwxtRepository.Result.Ok -> render(r.data, fromCache = false)
-                is JwxtRepository.Result.LoggedOut -> showError(getString(R.string.state_logged_out))
+                is JwxtRepository.Result.LoggedOut -> showLoggedOut()
                 is JwxtRepository.Result.Error -> {
                     val cached = cache.loadExams()
                     if (cached != null) render(cached.items, fromCache = true)
@@ -76,6 +83,16 @@ class ExamsActivity : AppCompatActivity() {
     private fun showError(text: String) {
         binding.list.visibility = View.GONE
         binding.state.showError(text) { load() }
+    }
+
+    /** 服务端判失效：清废 cookie，给「去登录」，回来自动重载。 */
+    private fun showLoggedOut() {
+        session.clear()
+        binding.list.visibility = View.GONE
+        binding.cacheBanner.root.visibility = View.GONE
+        binding.state.showLoggedOut(getString(R.string.state_logged_out)) {
+            loginLauncher.launch(Intent(this, LoginActivity::class.java))
+        }
     }
 
     companion object {

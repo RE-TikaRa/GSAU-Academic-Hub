@@ -32,6 +32,42 @@ class JwxtParserTest {
     }
 
     @Test
+    fun `成绩解析：抠出明细参数 xs0101id jx0404id`() {
+        val eng = JwxtParser.grades(load("resp_cj.html")).first()
+        assertEquals("20242102034", eng.studentId)
+        assertEquals("202520262005416", eng.jx0404id)
+        assertTrue(eng.hasDetail)
+    }
+
+    @Test
+    fun `成绩明细：隐掉零占比分项，留期末平时与总分`() {
+        val detail = JwxtParser.scoreDetail(load("resp_pscj.html"))
+        assertEquals("60", detail.total)
+        assertEquals(2, detail.components.size)
+
+        val fin = detail.components[0]
+        assertEquals("期末", fin.label)
+        assertEquals("64", fin.score)
+        assertEquals("40%", fin.ratio)
+
+        val usual = detail.components[1]
+        assertEquals("平时", usual.label)
+        assertEquals("57", usual.score)
+        assertEquals("60%", usual.ratio)
+    }
+
+    @Test
+    fun `成绩明细：4 组无实验其他，组数自适应`() {
+        val detail = JwxtParser.scoreDetail(load("resp_pscj_ll3.html"))
+        assertEquals("86", detail.total)
+        assertEquals(2, detail.components.size)
+        assertEquals("期末", detail.components[0].label)
+        assertEquals("82", detail.components[0].score)
+        assertEquals("平时", detail.components[1].label)
+        assertEquals("88", detail.components[1].score)
+    }
+
+    @Test
     fun `考试解析：8 场，时间考场对齐`() {
         val exams = JwxtParser.exams(load("resp_ks.html"))
         assertEquals(8, exams.size)

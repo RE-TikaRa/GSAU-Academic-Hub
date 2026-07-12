@@ -13,9 +13,14 @@ data class Grade(
     val gradePoint: Double?,   // 绩点
     val courseType: String,    // 课程性质（必修/选修等）
     val examType: String,      // 考核方式（考试/考查等）
+    val jx0404id: String,      // 教学班 id，查成绩明细的关键参数；非数字成绩可能为空
+    val studentId: String,     // 学号 xs0101id，查成绩明细用
 ) {
     /** 成绩是否为数字型（用于统计加权平均）。 */
     val numericScore: Double? get() = score.toDoubleOrNull()
+
+    /** 有明细可查：教学班 id 非空。 */
+    val hasDetail: Boolean get() = jx0404id.isNotEmpty()
 
     fun toJson(): JSONObject = JSONObject().apply {
         put("term", term)
@@ -26,6 +31,8 @@ data class Grade(
         put("gradePoint", gradePoint ?: JSONObject.NULL)
         put("courseType", courseType)
         put("examType", examType)
+        put("jx0404id", jx0404id)
+        put("studentId", studentId)
     }
 
     companion object {
@@ -38,9 +45,24 @@ data class Grade(
             gradePoint = if (j.isNull("gradePoint")) null else j.getDouble("gradePoint"),
             courseType = j.getString("courseType"),
             examType = j.getString("examType"),
+            jx0404id = j.optString("jx0404id"),
+            studentId = j.optString("studentId"),
         )
     }
 }
+
+/** 成绩明细的一个分项：期末/期中/平时/实验/其他。 */
+data class ScoreComponent(
+    val label: String,   // 分项名，如"期末"
+    val score: String,   // 该项分数
+    val ratio: String,   // 占比，如"40%"
+)
+
+/** 一门课的成绩明细：各分项 + 总成绩。 */
+data class ScoreDetail(
+    val components: List<ScoreComponent>,
+    val total: String,
+)
 
 /** 课表中的一节课。 */
 data class Course(

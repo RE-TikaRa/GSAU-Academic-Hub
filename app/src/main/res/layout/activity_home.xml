@@ -14,43 +14,11 @@
         app:title="@string/app_name"
         app:titleTextColor="?attr/colorOnPrimary" />
 
-    <!-- 未登录：登录提示 -->
-    <LinearLayout
-        android:id="@+id/loginPrompt"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:src="@drawable/ic_school"
-            app:tint="?attr/colorPrimary"
-            android:contentDescription="@string/app_name" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/home_not_logged_in"
-            android:textSize="15sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/home_login" />
-    </LinearLayout>
-
-    <!-- 已登录：三功能宫格 -->
+    <!-- 三功能宫格 -->
     <com.tika.acadhub.ui.MaxWidthFrameLayout
         android:id="@+id/dashboard"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone">
+        android:layout_height="match_parent">
 
     <androidx.gridlayout.widget.GridLayout
         android:layout_width="match_parent"

@@ -1,5 +1,6 @@
 package com.tika.acadhub.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -10,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.tika.acadhub.R
 import com.tika.acadhub.core.AppSettings
+import com.tika.acadhub.core.Session
 import com.tika.acadhub.databinding.ActivityScheduleBinding
 import com.tika.acadhub.databinding.SheetCourseBinding
 import com.tika.acadhub.jwxt.Course
@@ -25,6 +27,11 @@ class ScheduleActivity : AppCompatActivity() {
     private lateinit var binding: ActivityScheduleBinding
     private val repo: JwxtRepository by lazy { repositoryOf(this) }
     private val settings: AppSettings by lazy { AppSettings.get(this) }
+    private val session: Session by lazy { Session.get(this) }
+
+    private val loginLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { if (it.resultCode == RESULT_OK) load() }
 
     private var courses: List<Course> = emptyList()
     private var week = 1
@@ -62,7 +69,7 @@ class ScheduleActivity : AppCompatActivity() {
         lifecycleScope.launch {
             when (val r = repo.schedule()) {
                 is JwxtRepository.Result.Ok -> onLoaded(r.data)
-                is JwxtRepository.Result.LoggedOut -> showError(getString(R.string.state_logged_out))
+                is JwxtRepository.Result.LoggedOut -> showLoggedOut()
                 is JwxtRepository.Result.Error -> showError(getString(R.string.state_error, r.message))
             }
         }
@@ -146,6 +153,16 @@ class ScheduleActivity : AppCompatActivity() {
         binding.gridScroll.visibility = View.GONE
         binding.weekBar.visibility = View.GONE
         binding.state.showError(text) { load() }
+    }
+
+    /** 服务端判失效：清废 cookie，给「去登录」，回来自动重载。 */
+    private fun showLoggedOut() {
+        session.clear()
+        binding.gridScroll.visibility = View.GONE
+        binding.weekBar.visibility = View.GONE
+        binding.state.showLoggedOut(getString(R.string.state_logged_out)) {
+            loginLauncher.launch(Intent(this, LoginActivity::class.java))
+        }
     }
 
     /** 周次集合压成可读区间：{1,2,3,5,7,9} -> "1-3, 5, 7, 9 周"。 */

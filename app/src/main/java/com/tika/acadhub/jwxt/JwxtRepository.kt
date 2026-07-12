@@ -35,6 +35,15 @@ class JwxtRepository(
         }
     }
 
+    /** 成绩明细。[grade] 需带 jx0404id/studentId，从成绩列表页抠出。不写缓存。 */
+    suspend fun scoreDetail(grade: Grade): Result<ScoreDetail> = withContext(Dispatchers.IO) {
+        val path = "/jsxsd/kscj/pscj_list.do?xs0101id=${grade.studentId}" +
+            "&jx0404id=${grade.jx0404id}&zcj=${grade.score}"
+        request(get(path, "$BASE/jsxsd/kscj/cjcx_list")) { html ->
+            JwxtParser.scoreDetail(html)
+        }
+    }
+
     /** 考试安排。[term] 学年学期如 2025-2026-2。抓到后写缓存。 */
     suspend fun exams(term: String): Result<List<Exam>> = withContext(Dispatchers.IO) {
         val body = FormBody.Builder()
@@ -80,9 +89,13 @@ class JwxtRepository(
         Result.Error(e.message ?: "网络错误")
     }
 
-    /** cookie 失效时教务返回登录页（HTTP 200），用页面特征判定。 */
+    /** cookie 失效时教务返回登录页（HTTP 200），用页面特征判定。
+     * 无 cookie 会先撞长亭 WAF 的人机检测中间页（/wengine-auth/），
+     * 它顶格 location.href="/" 跳转，同样按未登录处理。 */
     private fun isLoginPage(html: String): Boolean =
-        html.contains("authserver") || html.contains("用户登录")
+        html.contains("authserver") ||
+            html.contains("用户登录") ||
+            html.contains("wengine")
 
     companion object {
         private const val BASE = Session.JWGL_BASE

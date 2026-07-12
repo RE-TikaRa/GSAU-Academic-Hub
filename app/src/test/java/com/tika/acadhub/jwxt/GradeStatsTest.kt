@@ -15,6 +15,8 @@ class GradeStatsTest {
             gradePoint = gp,
             courseType = "必修",
             examType = "考试",
+            jx0404id = "",
+            studentId = "",
         )
 
     @Test
